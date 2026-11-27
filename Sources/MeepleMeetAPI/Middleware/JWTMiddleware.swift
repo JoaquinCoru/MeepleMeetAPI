@@ -1,3 +1,10 @@
+//
+//  JWTMiddleware.swift
+//  MeepleMeetAPI
+//
+//  Created by Joaquín Corugedo Rodríguez on 23/11/2026.
+//
+
 import Fluent
 import JWT
 import Vapor
@@ -8,7 +15,12 @@ struct JWTMiddleware: AsyncMiddleware {
             throw Abort(.unauthorized, reason: "Se requiere un token Bearer.")
         }
 
-        let payload = try await request.jwt.verify(bearer.token, as: MeepleMeetTokenPayload.self)
+        let payload: MeepleMeetTokenPayload
+        do {
+            payload = try await request.jwt.verify(bearer.token, as: MeepleMeetTokenPayload.self)
+        } catch {
+            throw Abort(.unauthorized, reason: "El token no es válido o ha caducado.")
+        }
         guard let userID = UUID(uuidString: payload.subject.value),
               let user = try await User.find(userID, on: request.db) else {
             throw Abort(.unauthorized, reason: "El token no corresponde a un usuario válido.")

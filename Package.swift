@@ -1,4 +1,12 @@
 // swift-tools-version: 6.2
+
+//
+//  Package.swift
+//  MeepleMeetAPI
+//
+//  Created by Joaquín Corugedo Rodríguez on 29/10/2026.
+//
+
 import PackageDescription
 
 let package = Package(

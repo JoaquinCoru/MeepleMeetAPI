@@ -1,3 +1,10 @@
+//
+//  AuthController.swift
+//  MeepleMeetAPI
+//
+//  Created by Joaquín Corugedo Rodríguez on 19/11/2026.
+//
+
 import Fluent
 import JWT
 import Vapor
@@ -6,8 +13,18 @@ struct AuthController: RouteCollection {
     func boot(routes: any RoutesBuilder) throws {
         let auth = routes.grouped("api", "v1", "auth")
         auth.post("register", use: register)
+        auth.grouped(JWTMiddleware()).get("me", use: currentUser)
         let login = auth.grouped(User.authenticator(), User.guardMiddleware())
         login.post("login", use: self.login)
+    }
+
+    func currentUser(req: Request) async throws -> PublicUserResponse {
+        let user = try req.auth.require(User.self)
+        return PublicUserResponse(
+            id: try user.requireID(),
+            name: user.name,
+            email: user.email
+        )
     }
 
     func register(req: Request) async throws -> HTTPStatus {

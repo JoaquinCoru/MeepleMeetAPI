@@ -10,6 +10,7 @@ La base del servidor está creada con Vapor y Fluent, con SQLite para desarrollo
 
 - `GET /health` para comprobar que la API responde.
 - `GET /api/v1/games` para listar el catálogo y `GET /api/v1/games/:gameID` para consultar un juego, incluida la URL de portada `image`.
+- `GET /api/v1/auth/me` valida el JWT Bearer y devuelve el usuario de la sesión actual.
 - Búsqueda parcial por título mediante `GET /api/v1/games?q=azul`.
 - Modelos y migraciones iniciales para usuarios, juegos, ludotecas, quedadas y participantes.
 - Una migración de desarrollo que carga juegos de muestra con enlaces a sus reglas.

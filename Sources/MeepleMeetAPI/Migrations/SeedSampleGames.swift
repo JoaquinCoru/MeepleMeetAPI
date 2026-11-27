@@ -1,3 +1,10 @@
+//
+//  SeedSampleGames.swift
+//  MeepleMeetAPI
+//
+//  Created by Joaquín Corugedo Rodríguez on 29/10/2026.
+//
+
 import Fluent
 
 struct SeedSampleGames: AsyncMigration {

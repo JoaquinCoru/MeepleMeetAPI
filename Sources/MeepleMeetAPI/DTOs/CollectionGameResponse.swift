@@ -2,7 +2,7 @@
 //  CollectionGameResponse.swift
 //  MeepleMeetAPI
 //
-//  Created by Joaquín Corugedo Rodríguez on 23/11/26.
+//  Created by Joaquín Corugedo Rodríguez on 23/11/2026.
 //
 
 import Vapor

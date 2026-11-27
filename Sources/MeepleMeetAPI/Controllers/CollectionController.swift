@@ -1,3 +1,10 @@
+//
+//  CollectionController.swift
+//  MeepleMeetAPI
+//
+//  Created by Joaquín Corugedo Rodríguez on 23/11/2026.
+//
+
 import Fluent
 import Vapor
 
@@ -7,6 +14,7 @@ struct CollectionController: RouteCollection {
             .grouped(JWTMiddleware())
         collection.get(use: getCollection)
         collection.post(":gameID", use: addGame)
+        collection.delete(":gameID", use: deleteGame)
     }
 
     func getCollection(req: Request) async throws -> [CollectionGameResponse] {
@@ -51,6 +59,24 @@ struct CollectionController: RouteCollection {
 
         try await CollectionEntry(userID: userID, gameID: gameID).save(on: req.db)
         return .created
+    }
+
+    func deleteGame(req: Request) async throws -> HTTPStatus {
+        let user = try req.auth.require(User.self)
+        guard let gameID = req.parameters.get("gameID", as: UUID.self) else {
+            throw Abort(.badRequest, reason: "El id del juego debe ser un UUID válido.")
+        }
+
+        let userID = try user.requireID()
+        guard let entry = try await CollectionEntry.query(on: req.db)
+            .filter(\.$user.$id == userID)
+            .filter(\.$game.$id == gameID)
+            .first() else {
+            throw Abort(.notFound, reason: "El juego no está en tu ludoteca.")
+        }
+
+        try await entry.delete(on: req.db)
+        return .noContent
     }
 }
 

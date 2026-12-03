@@ -16,8 +16,10 @@ final class Meetup: Model, Content, @unchecked Sendable {
     @Field(key: "starts_at") var startsAt: Date
     @Field(key: "location") var location: String
     @Field(key: "capacity") var capacity: Int
+    @Field(key: "game") var game: String
     @Parent(key: "host_id") var host: User
-    @Parent(key: "game_id") var game: Game
+    @Siblings(through: MeetupParticipant.self, from: \.$meetup, to: \.$user)
+    var participants: [User]
     @Timestamp(key: "created_at", on: .create) var createdAt: Date?
     @Timestamp(key: "updated_at", on: .update) var updatedAt: Date?
     @Timestamp(key: "deleted_at", on: .delete) var deletedAt: Date?

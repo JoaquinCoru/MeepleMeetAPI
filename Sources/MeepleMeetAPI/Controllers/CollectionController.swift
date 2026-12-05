@@ -17,7 +17,7 @@ struct CollectionController: RouteCollection {
         collection.delete(":gameID", use: deleteGame)
     }
 
-    func getCollection(req: Request) async throws -> [CollectionGameResponse] {
+    func getCollection(req: Request) async throws -> [GameDto] {
         let user = try req.auth.require(User.self)
         let userID = try user.requireID()
         let entries = try await CollectionEntry.query(on: req.db)
@@ -25,19 +25,7 @@ struct CollectionController: RouteCollection {
             .with(\.$game)
             .all()
 
-        return try entries.map { entry in
-            let game = entry.game
-            return CollectionGameResponse(
-                id: try game.requireID(),
-                title: game.title,
-                description: game.description,
-                rulesURL: game.rulesURL,
-                minPlayers: game.minPlayers,
-                maxPlayers: game.maxPlayers,
-                durationMinutes: game.durationMinutes,
-                image: game.image
-            )
-        }
+        return try entries.map { try $0.game.toDto() }
     }
 
     func addGame(req: Request) async throws -> HTTPStatus {

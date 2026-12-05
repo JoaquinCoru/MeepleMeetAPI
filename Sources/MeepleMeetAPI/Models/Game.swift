@@ -5,10 +5,10 @@
 //  Created by Joaquín Corugedo Rodríguez on 29/10/2026.
 //
 
-import Fluent
 import Vapor
+import Fluent
 
-final class Game: Model, Content, @unchecked Sendable {
+final class Game: Model, @unchecked Sendable {
     static let schema = "games"
     @ID(key: .id) var id: UUID?
     @Field(key: "title") var title: String
@@ -28,5 +28,20 @@ final class Game: Model, Content, @unchecked Sendable {
         self.id = id; self.title = title; self.description = description
         self.minPlayers = minPlayers; self.maxPlayers = maxPlayers
         self.durationMinutes = durationMinutes; self.rulesURL = rulesURL; self.image = image
+    }
+}
+
+extension Game {
+    func toDto() throws -> GameDto {
+        GameDto(
+            id: try requireID(),
+            title: title,
+            description: description,
+            rulesURL: rulesURL,
+            minPlayers: minPlayers,
+            maxPlayers: maxPlayers,
+            durationMinutes: durationMinutes,
+            image: image
+        )
     }
 }

@@ -12,13 +12,14 @@ struct MeetupController: RouteCollection {
     func boot(routes: any RoutesBuilder) throws {
         let meetups = routes.grouped("api", "v1", "meetups")
             .grouped(JWTMiddleware())
-        meetups.post(use: create)
+        meetups.post("create",use: create)
+        meetups.get(use: getMeetups)
     }
 
     func create(req: Request) async throws -> HTTPStatus {
         let user = try req.auth.require(User.self)
         let input = try req.content.decode(CreateMeetupRequest.self)
-        
+
         let title = input.title.trimmingCharacters(in: .whitespacesAndNewlines)
         let game = input.game.trimmingCharacters(in: .whitespacesAndNewlines)
         let location = input.location.trimmingCharacters(in: .whitespacesAndNewlines)
@@ -31,7 +32,7 @@ struct MeetupController: RouteCollection {
         guard input.capacity > 0 else {
             throw Abort(.badRequest, reason: "El aforo debe ser mayor que cero.")
         }
-        
+
         let hostID = try user.requireID()
         let meetup = Meetup()
         meetup.title = title
@@ -43,8 +44,17 @@ struct MeetupController: RouteCollection {
         meetup.$host.id = hostID
         try await meetup.save(on: req.db)
         try await meetup.$participants.attach(user, on: req.db)
-        
+
         return .created
+    }
+
+    func getMeetups(req: Request) async throws -> [MeetupDto] {
+        let query = Meetup.query(on: req.db)
+            .with(\.$participants)
+            .with(\.$host)
+
+        let meetups = try await query.all()
+        return try meetups.map { try $0.toDto() }
     }
 }
 

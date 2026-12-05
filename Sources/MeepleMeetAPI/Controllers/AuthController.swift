@@ -18,13 +18,9 @@ struct AuthController: RouteCollection {
         login.post("login", use: self.login)
     }
 
-    func currentUser(req: Request) async throws -> PublicUserResponse {
+    func currentUser(req: Request) async throws -> UserInfoDto {
         let user = try req.auth.require(User.self)
-        return PublicUserResponse(
-            id: try user.requireID(),
-            name: user.name,
-            email: user.email
-        )
+        return try user.toDto()
     }
 
     func register(req: Request) async throws -> HTTPStatus {
@@ -55,7 +51,7 @@ struct AuthController: RouteCollection {
             issuer: IssuerClaim(value: "MeepleMeetAPI")
         )
         let token = try await req.jwt.sign(payload)
-        return LoginResponse(token: token, user: PublicUserResponse(id: userID, name: user.name, email: user.email))
+        return LoginResponse(token: token, user: try user.toDto())
     }
 }
 
@@ -63,17 +59,6 @@ private struct RegisterRequest: Content {
     let name: String
     let email: String
     let password: String
-}
-
-struct LoginResponse: Content {
-    let token: String
-    let user: PublicUserResponse
-}
-
-struct PublicUserResponse: Content {
-    let id: UUID
-    let name: String
-    let email: String
 }
 
 struct MeepleMeetTokenPayload: JWTPayload {

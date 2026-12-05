@@ -8,7 +8,7 @@
 import Fluent
 import Vapor
 
-final class Meetup: Model, Content, @unchecked Sendable {
+final class Meetup: Model, @unchecked Sendable {
     static let schema = "meetups"
     @ID(key: .id) var id: UUID?
     @Field(key: "title") var title: String
@@ -24,4 +24,20 @@ final class Meetup: Model, Content, @unchecked Sendable {
     @Timestamp(key: "updated_at", on: .update) var updatedAt: Date?
     @Timestamp(key: "deleted_at", on: .delete) var deletedAt: Date?
     init() {}
+}
+
+extension Meetup {
+    func toDto() throws -> MeetupDto {
+        MeetupDto(
+            id: try requireID(),
+            title: title,
+            description: description,
+            startsAt: startsAt,
+            location: location,
+            capacity: capacity,
+            game: game,
+            host: try host.toDto(),
+            participants: try participants.map { try $0.toDto() }
+        )
+    }
 }

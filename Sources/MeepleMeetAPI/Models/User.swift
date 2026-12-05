@@ -33,3 +33,13 @@ extension User: ModelAuthenticatable {
         try Bcrypt.verify(password, created: passwordHash)
     }
 }
+
+extension User {
+    func toDto() throws -> UserInfoDto {
+        UserInfoDto(
+            id: try requireID(),
+            name: name,
+            email: email
+        )
+    }
+}

@@ -11,23 +11,24 @@ import Vapor
 struct GamesController: RouteCollection {
     func boot(routes: any RoutesBuilder) throws {
         let games = routes.grouped("api", "v1", "games")
-        games.get(use: index)
-        games.get(":gameID", use: show)
+        games.get(use: getGames)
+        games.get(":gameID", use: getGame)
     }
 
-    func index(req: Request) async throws -> [Game] {
+    func getGames(req: Request) async throws -> [GameDto] {
         let query = req.query[String.self, at: "q"]
         var games = Game.query(on: req.db)
         if let query, !query.isEmpty {
             games = games.filter(\.$title ~~ "%\(query)%")
         }
-        return try await games.sort(\.$title).all()
+        let results = try await games.sort(\.$title).all()
+        return try results.map { try $0.toDto() }
     }
 
-    func show(req: Request) async throws -> Game {
+    func getGame(req: Request) async throws -> GameDto {
         guard let game = try await Game.find(req.parameters.get("gameID"), on: req.db) else {
             throw Abort(.notFound)
         }
-        return game
+        return try game.toDto()
     }
 }

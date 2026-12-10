@@ -11,8 +11,7 @@ import Vapor
 struct MeetupController: RouteCollection {
     func boot(routes: any RoutesBuilder) throws {
         let meetups = routes.grouped("api", "v1", "meetups")
-            .grouped(JWTMiddleware())
-        meetups.post("create",use: create)
+        meetups.grouped(JWTMiddleware()).post("create",use: create)
         meetups.get(use: getMeetups)
     }
 

@@ -12,7 +12,21 @@ struct GamesController: RouteCollection {
     func boot(routes: any RoutesBuilder) throws {
         let games = routes.grouped("api", "v1", "games")
         games.get(use: getGames)
+        games.get("search", use: searchGames)
         games.get(":gameID", use: getGame)
+    }
+
+    func searchGames(req: Request) async throws -> [GameDto] {
+        guard let name = req.query[String.self, at: "name"]?.trimmingCharacters(in: .whitespacesAndNewlines),
+              !name.isEmpty else {
+            throw Abort(.badRequest, reason: "El parámetro name es obligatorio.")
+        }
+
+        let results = try await Game.query(on: req.db)
+            .filter(\.$title ~~ "%\(name)%")
+            .sort(\.$title)
+            .all()
+        return try results.map { try $0.toDto() }
     }
 
     func getGames(req: Request) async throws -> [GameDto] {

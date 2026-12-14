@@ -12,7 +12,63 @@ struct MeetupController: RouteCollection {
     func boot(routes: any RoutesBuilder) throws {
         let meetups = routes.grouped("api", "v1", "meetups")
         meetups.grouped(JWTMiddleware()).post("create",use: create)
+        let authenticatedMeetups = meetups.grouped(JWTMiddleware())
+        authenticatedMeetups.post(":meetupID", "participants", use: addParticipant)
+        authenticatedMeetups.delete(":meetupID", "participants", use: removeParticipant)
+        meetups.get(":meetupID", use: getMeetup)
         meetups.get(use: getMeetups)
+    }
+
+    func addParticipant(req: Request) async throws -> HTTPStatus {
+        let user = try req.auth.require(User.self)
+        guard let meetupID = req.parameters.get("meetupID", as: UUID.self) else {
+            throw Abort(.badRequest, reason: "El identificador de la quedada no es válido.")
+        }
+
+        guard let meetup = try await Meetup.find(meetupID, on: req.db) else {
+            throw Abort(.notFound, reason: "No se ha encontrado la quedada.")
+        }
+
+        let userID = try user.requireID()
+        let existingParticipant = try await MeetupParticipant.query(on: req.db)
+            .filter(\.$meetup.$id == meetupID)
+            .filter(\.$user.$id == userID)
+            .first()
+        guard existingParticipant == nil else {
+            throw Abort(.conflict, reason: "Ya participas en esta quedada.")
+        }
+
+        let participantCount = try await MeetupParticipant.query(on: req.db)
+            .filter(\.$meetup.$id == meetupID)
+            .count()
+        guard participantCount < meetup.capacity else {
+            throw Abort(.conflict, reason: "La quedada ha alcanzado su aforo máximo.")
+        }
+
+        try await meetup.$participants.attach(user, method: .ifNotExists, on: req.db)
+        return .created
+    }
+
+    func removeParticipant(req: Request) async throws -> HTTPStatus {
+        let user = try req.auth.require(User.self)
+        guard let meetupID = req.parameters.get("meetupID", as: UUID.self) else {
+            throw Abort(.badRequest, reason: "El identificador de la quedada no es válido.")
+        }
+
+        guard try await Meetup.find(meetupID, on: req.db) != nil else {
+            throw Abort(.notFound, reason: "No se ha encontrado la quedada.")
+        }
+
+        let userID = try user.requireID()
+        guard let participant = try await MeetupParticipant.query(on: req.db)
+            .filter(\.$meetup.$id == meetupID)
+            .filter(\.$user.$id == userID)
+            .first() else {
+            throw Abort(.notFound, reason: "No participas en esta quedada.")
+        }
+
+        try await participant.delete(on: req.db)
+        return .noContent
     }
 
     func create(req: Request) async throws -> HTTPStatus {
@@ -54,6 +110,23 @@ struct MeetupController: RouteCollection {
 
         let meetups = try await query.all()
         return try meetups.map { try $0.toDto() }
+    }
+
+    func getMeetup(req: Request) async throws -> MeetupDto {
+        guard let meetupID = req.parameters.get("meetupID", as: UUID.self) else {
+            throw Abort(.badRequest, reason: "El identificador de la quedada no es válido.")
+        }
+
+        guard let meetup = try await Meetup.query(on: req.db)
+            .filter(\.$id == meetupID)
+            .with(\.$participants)
+            .with(\.$host)
+            .first()
+        else {
+            throw Abort(.notFound, reason: "No se ha encontrado la quedada.")
+        }
+
+        return try meetup.toDto()
     }
 }
 

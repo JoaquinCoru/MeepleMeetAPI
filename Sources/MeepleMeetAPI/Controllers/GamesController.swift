@@ -5,6 +5,7 @@
 //  Created by Joaquín Corugedo Rodríguez on 29/10/2026.
 //
 
+import Foundation
 import Fluent
 import Vapor
 
@@ -22,10 +23,13 @@ struct GamesController: RouteCollection {
             throw Abort(.badRequest, reason: "El parámetro name es obligatorio.")
         }
 
-        let results = try await Game.query(on: req.db)
-            .filter(\.$title ~~ "%\(name)%")
+        let normalizedName = normalizeForSearch(name)
+        let games = try await Game.query(on: req.db)
             .sort(\.$title)
             .all()
+        let results = games.filter {
+            normalizeForSearch($0.title).contains(normalizedName)
+        }
         return try results.map { try $0.toDto() }
     }
 
@@ -45,4 +49,8 @@ struct GamesController: RouteCollection {
         }
         return try game.toDto()
     }
+}
+
+private func normalizeForSearch(_ value: String) -> String {
+    value.folding(options: [.diacriticInsensitive, .caseInsensitive], locale: Locale(identifier: "es_ES"))
 }

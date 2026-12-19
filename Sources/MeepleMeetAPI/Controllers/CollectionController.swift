@@ -13,6 +13,7 @@ struct CollectionController: RouteCollection {
         let collection = routes.grouped("api", "v1", "collection")
             .grouped(JWTMiddleware())
         collection.get(use: getCollection)
+        collection.get("latest", use: getLatestGame)
         collection.post(":gameID", use: addGame)
         collection.delete(":gameID", use: deleteGame)
     }
@@ -26,6 +27,21 @@ struct CollectionController: RouteCollection {
             .all()
 
         return try entries.map { try $0.game.toDto() }
+    }
+
+    func getLatestGame(req: Request) async throws -> GameDto {
+        let user = try req.auth.require(User.self)
+        let userID = try user.requireID()
+
+        guard let entry = try await CollectionEntry.query(on: req.db)
+            .filter(\.$user.$id == userID)
+            .sort(\.$createdAt, .descending)
+            .with(\.$game)
+            .first() else {
+            throw Abort(.notFound, reason: "No hay juegos en tu ludoteca.")
+        }
+
+        return try entry.game.toDto()
     }
 
     func addGame(req: Request) async throws -> HTTPStatus {

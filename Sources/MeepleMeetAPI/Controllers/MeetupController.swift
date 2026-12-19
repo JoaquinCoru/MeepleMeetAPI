@@ -13,6 +13,7 @@ struct MeetupController: RouteCollection {
         let meetups = routes.grouped("api", "v1", "meetups")
         meetups.grouped(JWTMiddleware()).post("create",use: create)
         let authenticatedMeetups = meetups.grouped(JWTMiddleware())
+        authenticatedMeetups.get("next", use: getLatestJoinedMeetup)
         authenticatedMeetups.post(":meetupID", "participants", use: addParticipant)
         authenticatedMeetups.delete(":meetupID", "participants", use: removeParticipant)
         meetups.get(":meetupID", use: getMeetup)
@@ -110,6 +111,25 @@ struct MeetupController: RouteCollection {
 
         let meetups = try await query.all()
         return try meetups.map { try $0.toDto() }
+    }
+
+    func getLatestJoinedMeetup(req: Request) async throws -> MeetupDto {
+        let user = try req.auth.require(User.self)
+        let userID = try user.requireID()
+
+        guard let meetup = try await Meetup.query(on: req.db)
+            .join(MeetupParticipant.self, on: \Meetup.$id == \MeetupParticipant.$meetup.$id)
+            .filter(MeetupParticipant.self, \.$user.$id == userID)
+            .filter(\.$startsAt >= Date())
+            .sort(\.$startsAt, .ascending)
+            .with(\.$participants)
+            .with(\.$host)
+            .first()
+        else {
+            throw Abort(.notFound, reason: "No participas en ninguna quedada.")
+        }
+
+        return try meetup.toDto()
     }
 
     func getMeetup(req: Request) async throws -> MeetupDto {

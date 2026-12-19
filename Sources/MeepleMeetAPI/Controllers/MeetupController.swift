@@ -16,6 +16,7 @@ struct MeetupController: RouteCollection {
         authenticatedMeetups.get("next", use: getLatestJoinedMeetup)
         authenticatedMeetups.post(":meetupID", "participants", use: addParticipant)
         authenticatedMeetups.delete(":meetupID", "participants", use: removeParticipant)
+        authenticatedMeetups.delete(":meetupID", use: removeMeetup)
         meetups.get(":meetupID", use: getMeetup)
         meetups.get(use: getMeetups)
     }
@@ -69,6 +70,26 @@ struct MeetupController: RouteCollection {
         }
 
         try await participant.delete(on: req.db)
+        return .noContent
+    }
+    
+    func removeMeetup(req: Request) async throws -> HTTPStatus {
+        let user = try req.auth.require(User.self)
+        guard let meetupID = req.parameters.get("meetupID", as: UUID.self) else {
+            throw Abort(.badRequest, reason: "El identificador de la quedada no es válido.")
+        }
+        
+        let userID = try user.requireID()
+        guard let meetup = try await Meetup.find(meetupID, on: req.db) else {
+            throw Abort(.notFound, reason: "Meetup no encontrado")
+        }
+        
+        guard userID == meetup.$host.id else {
+            throw Abort(.notFound, reason: "Usuario no autorizado a eliminar")
+        }
+
+        try await meetup.delete(on: req.db)
+    
         return .noContent
     }
 

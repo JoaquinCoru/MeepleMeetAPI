@@ -14,6 +14,7 @@ struct CollectionController: RouteCollection {
             .grouped(JWTMiddleware())
         collection.get(use: getCollection)
         collection.get("latest", use: getLatestGame)
+        collection.get("check", ":gameID", use: checkIsInLibrary)
         collection.post(":gameID", use: addGame)
         collection.delete(":gameID", use: deleteGame)
     }
@@ -42,6 +43,21 @@ struct CollectionController: RouteCollection {
         }
 
         return try entry.game.toDto()
+    }
+
+    func checkIsInLibrary(req: Request) async throws -> LibraryMembershipDto {
+        let user = try req.auth.require(User.self)
+        guard let gameID = req.parameters.get("gameID", as: UUID.self) else {
+            throw Abort(.badRequest, reason: "El id del juego debe ser un UUID válido.")
+        }
+
+        let userID = try user.requireID()
+        let entry = try await CollectionEntry.query(on: req.db)
+            .filter(\.$user.$id == userID)
+            .filter(\.$game.$id == gameID)
+            .first()
+
+        return LibraryMembershipDto(isInLibrary: entry != nil)
     }
 
     func addGame(req: Request) async throws -> HTTPStatus {
@@ -82,5 +98,9 @@ struct CollectionController: RouteCollection {
         try await entry.delete(on: req.db)
         return .noContent
     }
+}
+
+struct LibraryMembershipDto: Content {
+    let isInLibrary: Bool
 }
 

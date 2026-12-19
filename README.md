@@ -38,7 +38,7 @@ Antes del primer arranque, asegúrate de que existen las claves ECDSA (consulta 
 swift run
 ```
 
-Vapor aplica las migraciones registradas al iniciar. En desarrollo, la base SQLite se crea por defecto como `meeplemeet.sqlite` en el directorio de trabajo del servidor. Si defines `DATABASE_PATH`, SQLite usará esa ruta.
+Vapor aplica las migraciones registradas al iniciar. En desarrollo, la base SQLite se crea por defecto como `meeplemeet.sqlite` en el directorio de trabajo del servidor. Si defines `DATABASE_PATH`, SQLite usará esa ruta. Para importar la instantánea completa en una base vacía, define `IMPORT_DEV_SEED=1`.
 
 En otra terminal, comprueba el servidor y consulta el catálogo:
 

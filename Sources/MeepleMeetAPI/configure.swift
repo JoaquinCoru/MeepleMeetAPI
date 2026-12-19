@@ -19,13 +19,13 @@ func configure(_ app: Application) async throws {
 
     app.migrations.add(CreateUser())
     app.migrations.add(CreateGame())
-    // Los datos de demostración solo se cargan en el entorno local de desarrollo.
-    if app.environment == .development {
-        app.migrations.add(SeedSampleGames())
-    }
+    let importDevSeed = app.environment == .development && Environment.get("IMPORT_DEV_SEED") == "1"
     app.migrations.add(CreateCollectionEntry())
     app.migrations.add(CreateMeetup())
     app.migrations.add(CreateMeetupParticipant())
+    if importDevSeed {
+        app.migrations.add(DevSeedDataMigration())
+    }
 
     try routes(app)
     try await app.autoMigrate()

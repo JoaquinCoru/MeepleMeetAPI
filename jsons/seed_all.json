@@ -1,0 +1,311 @@
+{
+  "users": [
+    {
+      "id": "079151B3-9EFD-45B8-BE54-716F03C22FB4",
+      "name": "Joaquin",
+      "email": "condemor@gmail.com",
+      "password_hash": "$2b$12$kMpjMlLKbFBKNF8kHupbTucugam.Ju2Xc6Ee8bZEi1KWB9Sof1NZa",
+      "bio": null,
+      "created_at": 1795117518.2997088,
+      "updated_at": 1795117518.2997088,
+      "deleted_at": null
+    },
+    {
+      "id": "93560F68-F555-4509-B296-6A67687B4355",
+      "name": "Ana",
+      "email": "ana@example.com",
+      "password_hash": "$2b$12$QSLvLqS8B25YOT9u1bV06eqltR8L8NPrymgS.s/HqMfOByuq826Iq",
+      "bio": null,
+      "created_at": 1794080878.899335,
+      "updated_at": 1794080878.899335,
+      "deleted_at": null
+    }
+  ],
+  "games": [
+    {
+      "id": "136460B5-F2C8-451F-8855-42105C7184F7",
+      "title": "Wingspan",
+      "description": "Atrae aves a tus hábitats y combina sus habilidades para conseguir la mayor puntuación.",
+      "min_players": 1,
+      "max_players": 5,
+      "duration_minutes": 55,
+      "rules_url": "https://stonemaiergames.com/games/wingspan/rules/",
+      "image_url": "https://store.stonemaiergames.com/cdn/shop/products/3d-wingspan_1200x1200.png?v=1569132201",
+      "created_at": 1793304040.076123,
+      "updated_at": 1793304040.076123
+    },
+    {
+      "id": "2892EC43-3D5F-4343-A13E-E4194C858E7C",
+      "title": "Dixit",
+      "description": "Interpreta ilustraciones oníricas con pistas sugerentes y trata de que algunos, pero no todos, te entiendan.",
+      "min_players": 3,
+      "max_players": 8,
+      "duration_minutes": 30,
+      "rules_url": "https://cdn.svc.asmodee.net/production-asmodeees/uploads/2023/06/LIBDIX01ML2_Reglamento_ES.pdf",
+      "image_url": "https://cdn.svc.asmodee.net/production-asmodeees/uploads/image-converter/2023/06/libdix01ml2_01.webp",
+      "created_at": 1793304040.079321,
+      "updated_at": 1793304040.079321
+    },
+    {
+      "id": "2CCE607F-2E3C-482A-A438-F52F5BF62922",
+      "title": "Catán",
+      "description": "Coloniza la isla, reúne recursos y comercia para construir pueblos, ciudades y caminos.",
+      "min_players": 3,
+      "max_players": 4,
+      "duration_minutes": 90,
+      "rules_url": "https://www.devir.es/wp-content/uploads/2014/04/Catan_reglamento_Devir-ES.pdf",
+      "image_url": "https://www.catan.com/sites/default/files/2025-04/3DBox_CATAN_BaseGame_NE.png",
+      "created_at": 1793304040.0750198,
+      "updated_at": 1793304040.0750198
+    },
+    {
+      "id": "3ACF96AC-30F9-4A74-AC6F-A9EE4E8224C0",
+      "title": "Azul",
+      "description": "Selecciona azulejos de colores y crea un mosaico en tu tablero intentando optimizar la puntuación.",
+      "min_players": 2,
+      "max_players": 4,
+      "duration_minutes": 40,
+      "rules_url": "https://cdn.svc.asmodee.net/production-asmodeees/uploads/2023/06/Reglas_Azul.pdf",
+      "image_url": "https://cdn.svc.asmodee.net/production-asmodeees/uploads/image-converter/2023/06/NMG60010ES_1-1.webp",
+      "created_at": 1793304040.077217,
+      "updated_at": 1793304040.077217
+    },
+    {
+      "id": "3D700592-25A6-4E79-8F5B-773D1E3D01C8",
+      "title": "Ark Nova",
+      "description": "Diseña y desarrolla un zoo moderno, alberga animales y apoya proyectos de conservación.",
+      "min_players": 1,
+      "max_players": 4,
+      "duration_minutes": 120,
+      "rules_url": "https://tienda.malditogames.com/487-ark-nova.html",
+      "image_url": "https://devirinvestments.s3.eu-west-1.amazonaws.com/img/catalog/product/8436578815265-1200-face3d.jpg",
+      "created_at": 1793304040.07825,
+      "updated_at": 1793304040.07825
+    },
+    {
+      "id": "E3D2BCAC-D2B2-4DB3-A4D6-C311D15A0291",
+      "title": "La Tripulación: En busca del noveno planeta",
+      "description": "Juego cooperativo de bazas y misiones en el que la tripulación debe coordinarse con comunicación limitada.",
+      "min_players": 2,
+      "max_players": 5,
+      "duration_minutes": 20,
+      "rules_url": "https://devirinvestments.s3.eu-west-1.amazonaws.com/media/8436589620605-Rules-ES-1.pdf",
+      "image_url": "https://store.thamesandkosmos.com/cdn/shop/products/TheCrew_3DBox.jpg?v=1667421243",
+      "created_at": 1793304040.081085,
+      "updated_at": 1793304040.081085
+    }
+  ],
+  "collectionEntries": [
+    {
+      "id": "001A5766-020D-4E8A-9D28-736A6678A468",
+      "user_id": "93560F68-F555-4509-B296-6A67687B4355",
+      "game_id": "2892EC43-3D5F-4343-A13E-E4194C858E7C",
+      "created_at": 1795864086.635013
+    },
+    {
+      "id": "0B5B8205-F82D-417F-86A3-CD1890C5893B",
+      "user_id": "93560F68-F555-4509-B296-6A67687B4355",
+      "game_id": "136460B5-F2C8-451F-8855-42105C7184F7",
+      "created_at": 1796108254.9483619
+    },
+    {
+      "id": "11D96D8F-38B7-4247-AC0D-74802FE64513",
+      "user_id": "079151B3-9EFD-45B8-BE54-716F03C22FB4",
+      "game_id": "2892EC43-3D5F-4343-A13E-E4194C858E7C",
+      "created_at": 1797709857.692284
+    },
+    {
+      "id": "52526AAD-233B-47C7-8981-601C764671D6",
+      "user_id": "079151B3-9EFD-45B8-BE54-716F03C22FB4",
+      "game_id": "3ACF96AC-30F9-4A74-AC6F-A9EE4E8224C0",
+      "created_at": 1797712225.718935
+    },
+    {
+      "id": "58F1042E-0D8B-478D-AFB2-B9B7DAF92BBE",
+      "user_id": "079151B3-9EFD-45B8-BE54-716F03C22FB4",
+      "game_id": "3D700592-25A6-4E79-8F5B-773D1E3D01C8",
+      "created_at": 1797709853.133503
+    }
+  ],
+  "meetups": [
+    {
+      "id": "0A9A140C-F5DA-43E2-A754-E49DF386012F",
+      "title": "Metamorfosis juegos",
+      "description": null,
+      "starts_at": 1797697140.0,
+      "location": "C/ Estrella 11 , Getafe",
+      "capacity": 4,
+      "game": "Carcassone",
+      "host_id": "079151B3-9EFD-45B8-BE54-716F03C22FB4",
+      "created_at": 1797686386.554956,
+      "updated_at": 1797689134.5128632,
+      "deleted_at": 1797689134.5217571
+    },
+    {
+      "id": "2CEF1D1D-0E68-407D-9AB5-FBEAED70562B",
+      "title": "Sábado en el hachazo",
+      "description": null,
+      "starts_at": 1797699600.0,
+      "location": "Atocha",
+      "capacity": 6,
+      "game": "Hitster",
+      "host_id": "93560F68-F555-4509-B296-6A67687B4355",
+      "created_at": 1796859986.861345,
+      "updated_at": 1796859986.861345,
+      "deleted_at": null
+    },
+    {
+      "id": "2EEB1EC3-36C9-4576-8523-BDF75DA0DE12",
+      "title": "Tarde de juegos en Replay",
+      "description": "Partida abierta para todos los niveles",
+      "starts_at": 1797186600.0,
+      "location": "Getafe · Centro",
+      "capacity": 4,
+      "game": "Wingspan",
+      "host_id": "93560F68-F555-4509-B296-6A67687B4355",
+      "created_at": 1796472459.7593188,
+      "updated_at": 1796472459.7593188,
+      "deleted_at": null
+    },
+    {
+      "id": "7177C3CA-612A-4530-B9AB-152E0E81060A",
+      "title": "Tarde de juegos en Getafe",
+      "description": "Partida abierta para todos los niveles",
+      "starts_at": 1796927400.0,
+      "location": "Getafe · Centro",
+      "capacity": 4,
+      "game": "Catan",
+      "host_id": "93560F68-F555-4509-B296-6A67687B4355",
+      "created_at": 1796332600.723073,
+      "updated_at": 1797688361.858309,
+      "deleted_at": 1797688361.8593779
+    },
+    {
+      "id": "99E875BC-9629-4957-8CC8-6E24193E8B9B",
+      "title": "Tarde en Cofradía",
+      "description": null,
+      "starts_at": 1797866160.0,
+      "location": "C/ Fuente Carrantona S/n",
+      "capacity": 5,
+      "game": "Wingspan",
+      "host_id": "079151B3-9EFD-45B8-BE54-716F03C22FB4",
+      "created_at": 1797686244.181706,
+      "updated_at": 1797702466.8428211,
+      "deleted_at": 1797702466.8428268
+    },
+    {
+      "id": "B5800332-E809-4F6A-A2F5-D9E3A29B7548",
+      "title": "Juegos en Jueganess",
+      "description": null,
+      "starts_at": 1797768480.0,
+      "location": "Leganés Carrascal",
+      "capacity": 4,
+      "game": "Ark Nova",
+      "host_id": "079151B3-9EFD-45B8-BE54-716F03C22FB4",
+      "created_at": 1797685761.917146,
+      "updated_at": 1797685761.917146,
+      "deleted_at": null
+    },
+    {
+      "id": "C2F8BE5A-0C05-46D7-A474-E6486AA2C0E7",
+      "title": "Tarde de juegos en Getafe",
+      "description": "Partida abierta para todos los niveles",
+      "starts_at": 1796927400.0,
+      "location": "Getafe · Centro",
+      "capacity": 4,
+      "game": "Catan",
+      "host_id": "93560F68-F555-4509-B296-6A67687B4355",
+      "created_at": 1796332681.1352692,
+      "updated_at": 1796332681.1352692,
+      "deleted_at": null
+    },
+    {
+      "id": "DCA4D825-7F20-4F00-88D4-F11DD775BE94",
+      "title": "Tarde de juegos en Six board",
+      "description": "Partida abierta para todos los niveles",
+      "starts_at": 1797186600.0,
+      "location": "Getafe · Centro",
+      "capacity": 4,
+      "game": "Dixit",
+      "host_id": "93560F68-F555-4509-B296-6A67687B4355",
+      "created_at": 1796334625.1859179,
+      "updated_at": 1796334625.1859179,
+      "deleted_at": null
+    },
+    {
+      "id": "E89F3345-F70B-4565-B3F4-79074ECEA84D",
+      "title": "Juegos en Replay Café",
+      "description": null,
+      "starts_at": 1798031040.0,
+      "location": "Embajadores",
+      "capacity": 6,
+      "game": "Tripulación",
+      "host_id": "079151B3-9EFD-45B8-BE54-716F03C22FB4",
+      "created_at": 1797685506.65818,
+      "updated_at": 1797707270.27946,
+      "deleted_at": 1797707270.279481
+    }
+  ],
+  "meetupParticipants": [
+    {
+      "id": "2AF80C23-AFAF-4C7F-90F9-EF7D4B16FAF8",
+      "meetup_id": "0A9A140C-F5DA-43E2-A754-E49DF386012F",
+      "user_id": "079151B3-9EFD-45B8-BE54-716F03C22FB4",
+      "created_at": 1797686386.5583382
+    },
+    {
+      "id": "2E2A8CCC-19D4-4B97-B351-A695E6709C78",
+      "meetup_id": "7177C3CA-612A-4530-B9AB-152E0E81060A",
+      "user_id": "079151B3-9EFD-45B8-BE54-716F03C22FB4",
+      "created_at": 1797280294.999309
+    },
+    {
+      "id": "332056EA-FE5E-47AF-B458-84B4A5DC859A",
+      "meetup_id": "7177C3CA-612A-4530-B9AB-152E0E81060A",
+      "user_id": "93560F68-F555-4509-B296-6A67687B4355",
+      "created_at": 1796332600.732255
+    },
+    {
+      "id": "67837A3E-8317-4A5A-91A4-6EEB0452FAA0",
+      "meetup_id": "B5800332-E809-4F6A-A2F5-D9E3A29B7548",
+      "user_id": "079151B3-9EFD-45B8-BE54-716F03C22FB4",
+      "created_at": 1797685761.9246058
+    },
+    {
+      "id": "6E57B454-9796-4BDF-8983-FCC3000F2179",
+      "meetup_id": "99E875BC-9629-4957-8CC8-6E24193E8B9B",
+      "user_id": "079151B3-9EFD-45B8-BE54-716F03C22FB4",
+      "created_at": 1797686244.1854181
+    },
+    {
+      "id": "89932AD5-C884-4139-85CF-CD4F654861A2",
+      "meetup_id": "2EEB1EC3-36C9-4576-8523-BDF75DA0DE12",
+      "user_id": "93560F68-F555-4509-B296-6A67687B4355",
+      "created_at": 1796472459.770379
+    },
+    {
+      "id": "8F771E39-82BB-45FE-B2C5-4B5F8BFDC198",
+      "meetup_id": "2CEF1D1D-0E68-407D-9AB5-FBEAED70562B",
+      "user_id": "93560F68-F555-4509-B296-6A67687B4355",
+      "created_at": 1796859986.870523
+    },
+    {
+      "id": "9E27E534-5F95-406D-937A-2B13BE13C945",
+      "meetup_id": "DCA4D825-7F20-4F00-88D4-F11DD775BE94",
+      "user_id": "93560F68-F555-4509-B296-6A67687B4355",
+      "created_at": 1796334625.1984339
+    },
+    {
+      "id": "BF742C66-3EFD-401B-A895-09DAA5EDD233",
+      "meetup_id": "E89F3345-F70B-4565-B3F4-79074ECEA84D",
+      "user_id": "079151B3-9EFD-45B8-BE54-716F03C22FB4",
+      "created_at": 1797685506.665488
+    },
+    {
+      "id": "EA7725DD-02F6-48FF-9007-ED969A9CE5EF",
+      "meetup_id": "C2F8BE5A-0C05-46D7-A474-E6486AA2C0E7",
+      "user_id": "93560F68-F555-4509-B296-6A67687B4355",
+      "created_at": 1796332681.1386728
+    }
+  ]
+}

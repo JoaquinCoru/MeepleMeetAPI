@@ -6,7 +6,7 @@ Este servidor forma parte del proyecto final del Swift Mastery Program. El objet
 
 ## Estado actual
 
-La base del servidor está creada con Vapor y Fluent, con SQLite para desarrollo local. Incluye:
+La base del servidor está creada con Vapor y Fluent, con PostgreSQL para desarrollo local. Incluye:
 
 - `GET /health` para comprobar que la API responde.
 - `GET /api/v1/games` para listar el catálogo y `GET /api/v1/games/:gameID` para consultar un juego, incluida la URL de portada `image`.
@@ -15,14 +15,14 @@ La base del servidor está creada con Vapor y Fluent, con SQLite para desarrollo
 - Modelos y migraciones iniciales para usuarios, juegos, ludotecas, quedadas y participantes.
 - Una migración de desarrollo que carga juegos de muestra con enlaces a sus reglas.
 
-El catálogo ya tiene su primera ruta y persistencia modeladas. El siguiente paso es arrancar la aplicación localmente y confirmar que las migraciones y las consultas funcionan en SQLite; después se añadirá una prueba automatizada del endpoint de salud o del catálogo.
+El catálogo ya tiene su primera ruta y persistencia modeladas. Queda pendiente automatizar las pruebas del endpoint de salud o del catálogo.
 
 ## Tecnologías
 
 - Swift 6.2+
 - Vapor 4
 - Fluent
-- SQLite para desarrollo local
+- PostgreSQL en Docker para desarrollo local
 - Swift Concurrency (`async`/`await`)
 
 ## Requisitos
@@ -38,7 +38,26 @@ Antes del primer arranque, asegúrate de que existen las claves ECDSA (consulta 
 swift run
 ```
 
-Vapor aplica las migraciones registradas al iniciar. En desarrollo, la base SQLite se crea por defecto como `meeplemeet.sqlite` en el directorio de trabajo del servidor. Si defines `DATABASE_PATH`, SQLite usará esa ruta. Para importar la instantánea completa en una base vacía, define `IMPORT_DEV_SEED=1`.
+Desde la raíz de `MeepleMeetAPI`, copia `.env.example` a `.env` y ajusta los valores locales. Con Docker Desktop iniciado, ejecuta
+
+```sh
+docker compose up -d
+docker compose ps
+set -a
+source .env
+set +a
+IMPORT_DEV_SEED=1 swift run
+```
+
+Vapor aplica las migraciones al iniciar. `IMPORT_DEV_SEED=1` importa `jsons/seed_all.json` en una base vacía durante el desarrollo. El JSON debe estar disponible en esa ruta. Para arrancar normalmente después, usa `swift run` con las variables de `.env` exportadas. La conexión local del ejemplo usa `localhost:5433`.
+
+Puedes consultar las tablas con
+
+```sh
+docker compose exec postgres psql -U meeplemeet -d meeplemeet -c '\dt'
+```
+
+El usuario y la base del comando corresponden a los valores de ejemplo. `docker compose down` detiene el contenedor y conserva el volumen de datos.
 
 En otra terminal, comprueba el servidor y consulta el catálogo:
 
@@ -48,11 +67,11 @@ curl -i http://localhost:8080/api/v1/games
 curl -i 'http://localhost:8080/api/v1/games?q=azul'
 ```
 
-La búsqueda devuelve juegos cuyo título contiene la consulta. La semilla de muestra solo se registra en el entorno de desarrollo.
+La búsqueda devuelve juegos cuyo título contiene la consulta. La importación de la instantánea solo se registra en desarrollo.
 
 ### Ejecutar desde Xcode
 
-Al abrir `Package.swift` en Xcode, configura el esquema del ejecutable para que use como directorio de trabajo la raíz del paquete. Así Vapor encontrará la carpeta `keys/` y creará `meeplemeet.sqlite` en una ubicación predecible:
+Al abrir `Package.swift` en Xcode, configura el esquema del ejecutable para que use como directorio de trabajo la raíz del paquete. Así Vapor encontrará la carpeta `keys/` y la instantánea local:
 
 1. Selecciona el esquema ejecutable **MeepleMeetAPI**.
 2. Abre **Product > Scheme > Edit Scheme…**.
@@ -102,12 +121,12 @@ La clave privada se queda en el servidor para firmar. Para comprobar una firma d
 
 ## Primer sprint: cierre del catálogo vertical
 
-- [x] Crear el paquete Vapor y configurar Fluent con SQLite.
+- [x] Crear el paquete Vapor y configurar Fluent con PostgreSQL.
 - [x] Definir el modelo `Game` y sus migraciones, incluida la URL opcional de imagen.
 - [x] Implementar las rutas de salud y consulta del catálogo.
 - [x] Añadir juegos de muestra y búsqueda parcial por título.
 - [ ] Arrancar el servidor y verificar que la migración crea las tablas correctamente.
-- [ ] Confirmar con `curl` que la lista y la búsqueda devuelven datos persistidos en SQLite.
+- [ ] Confirmar con `curl` que la lista y la búsqueda devuelven datos persistidos en PostgreSQL.
 - [ ] Añadir una prueba automatizada para `/health` o el catálogo.
 - [ ] Mantener estos pasos y cualquier incidencia documentados para poder repetir la puesta en marcha.
 

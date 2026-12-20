@@ -6,16 +6,28 @@
 //
 
 import Fluent
-import FluentSQLiteDriver
+import FluentPostgresDriver
 import JWT
 import JWTKit
 import Vapor
 
 func configure(_ app: Application) async throws {
-    let databasePath = Environment.get("DATABASE_PATH") ?? app.directory.workingDirectory + "meeplemeet.sqlite"
-    app.databases.use(.sqlite(.file(databasePath)), as: .sqlite)
-
-
+    // Las pruebas pueden registrar su propia base antes de configurar la aplicación.
+    if app.databases.ids().isEmpty {
+        app.databases.use(
+            .postgres(
+                configuration: .init(
+                    hostname: Environment.get("DATABASE_HOST") ?? "localhost",
+                    port: Environment.get("DATABASE_PORT").flatMap(Int.init) ?? 5433,
+                    username: Environment.get("DATABASE_USER") ?? "meeplemeet",
+                    password: Environment.get("DATABASE_PASSWORD") ?? "local_dev_password",
+                    database: Environment.get("DATABASE_DB") ?? "meeplemeet",
+                    tls: .disable
+                )
+            ),
+            as: .psql
+        )
+    }
 
     app.migrations.add(CreateUser())
     app.migrations.add(CreateGame())

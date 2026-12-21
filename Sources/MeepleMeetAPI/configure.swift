@@ -10,6 +10,7 @@ import FluentPostgresDriver
 import JWT
 import JWTKit
 import Vapor
+import Redis
 
 func configure(_ app: Application) async throws {
     // Las pruebas pueden registrar su propia base antes de configurar la aplicación.
@@ -28,6 +29,8 @@ func configure(_ app: Application) async throws {
             as: .psql
         )
     }
+    
+    app.redis.configuration = try RedisConfiguration(hostname: "localhost")
 
     app.migrations.add(CreateUser())
     app.migrations.add(CreateGame())

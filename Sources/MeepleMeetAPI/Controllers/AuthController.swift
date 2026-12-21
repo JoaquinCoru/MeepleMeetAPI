@@ -8,6 +8,7 @@
 import Fluent
 import JWT
 import Vapor
+import Redis
 
 struct AuthController: RouteCollection {
     func boot(routes: any RoutesBuilder) throws {
@@ -16,6 +17,8 @@ struct AuthController: RouteCollection {
         auth.grouped(JWTMiddleware()).get("me", use: currentUser)
         let login = auth.grouped(User.authenticator(), User.guardMiddleware())
         login.post("login", use: self.login)
+        let jwtProtect = auth.grouped(JWTMiddleware())
+        jwtProtect.get("logout", use: logout)
     }
 
     func currentUser(req: Request) async throws -> UserInfoDto {
@@ -48,10 +51,24 @@ struct AuthController: RouteCollection {
         let payload = MeepleMeetTokenPayload(
             subject: SubjectClaim(value: userID.uuidString),
             expiration: ExpirationClaim(value: Date().addingTimeInterval(60 * 60 * 24)),
-            issuer: IssuerClaim(value: "MeepleMeetAPI")
+            issuer: IssuerClaim(value: "MeepleMeetAPI"),
+            jwkidentifier: JWKIdentifier(string: UUID().uuidString)
         )
         let token = try await req.jwt.sign(payload)
         return LoginResponse(token: token, user: try user.toDto())
+    }
+    
+    func logout(req: Request) async throws -> HTTPStatus {
+        let payload = try await req.jwt.verify(as: MeepleMeetTokenPayload.self)
+        try await invalidateToken(payload: payload, on: req)
+        return .accepted
+    }
+    
+    func invalidateToken(payload: MeepleMeetTokenPayload, on req: Request) async throws {
+        let ttl = max(0, Int(payload.expiration.value.timeIntervalSinceNow))
+        guard ttl > 0 else { return }
+        let key = RedisKey(payload.jwkidentifier.string)
+        try await req.redis.setex(key, toJSON: payload, expirationInSeconds: ttl)
     }
 }
 
@@ -61,15 +78,4 @@ private struct RegisterRequest: Content {
     let password: String
 }
 
-struct MeepleMeetTokenPayload: JWTPayload {
-    var subject: SubjectClaim
-    var expiration: ExpirationClaim
-    var issuer: IssuerClaim
 
-    func verify(using algorithm: some JWTAlgorithm) async throws {
-        try expiration.verifyNotExpired()
-        guard issuer.value == "MeepleMeetAPI" else {
-            throw JWTError.invalidHeaderField(reason: "El issuer no corresponde con este servicio.")
-        }
-    }
-}

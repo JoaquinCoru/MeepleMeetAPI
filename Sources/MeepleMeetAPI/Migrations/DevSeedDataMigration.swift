@@ -69,17 +69,19 @@ struct DevSeedDataMigration: AsyncMigration {
         let meetups: [MeetupRow]
         let meetupParticipants: [ParticipantRow]
     }
-
-    func prepare(on database: any Database) async throws {
-        let path = Environment.get("DEV_SEED_PATH") ?? "jsons/seed_all.json"
-        let url = path.hasPrefix("/")
-            ? URL(fileURLWithPath: path)
-            : URL(fileURLWithPath: DirectoryConfiguration.detect().workingDirectory)
-                .appendingPathComponent(path)
+    
+    private func loadSeed() throws -> Seed {
+        let path = DirectoryConfiguration.detect().workingDirectory
+            .appending("jsons/seed_all.json")
+        let data = try Data(contentsOf: URL(fileURLWithPath: path))
         let decoder = JSONDecoder()
         decoder.keyDecodingStrategy = .convertFromSnakeCase
         decoder.dateDecodingStrategy = .secondsSince1970
-        let seed = try decoder.decode(Seed.self, from: Data(contentsOf: url))
+        return try decoder.decode(Seed.self, from: data)
+    }
+
+    func prepare(on database: any Database) async throws {
+        let seed = try loadSeed()
 
         try await database.transaction { db in
             let users = try await User.query(on: db).withDeleted().count()
@@ -146,6 +148,11 @@ struct DevSeedDataMigration: AsyncMigration {
     }
 
     func revert(on database: any Database) async throws {
-        throw Abort(.conflict, reason: "La importación no se revierte automáticamente. Usa una copia de la base de destino.")
+        try await database.transaction { db in
+            try await MeetupParticipant.query(on: db).delete()
+            try await CollectionEntry.query(on: db).delete()
+            try await Meetup.query(on: db).withDeleted().delete(force: true)
+            try await Game.query(on: db).delete()
+        }
     }
 }

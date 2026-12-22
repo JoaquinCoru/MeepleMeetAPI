@@ -13,7 +13,7 @@ import Redis
 struct AuthController: RouteCollection {
     func boot(routes: any RoutesBuilder) throws {
         let auth = routes.grouped("api", "v1", "auth")
-        auth.post("register", use: register)
+        auth.grouped(APIKeyMiddleware()).post("register", use: register)
         auth.grouped(JWTMiddleware()).get("me", use: currentUser)
         let login = auth.grouped(User.authenticator(), User.guardMiddleware())
         login.post("login", use: self.login)

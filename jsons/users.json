@@ -1,0 +1,16 @@
+{
+    "users": [
+      {
+        "id": "079151B3-9EFD-45B8-BE54-716F03C22FB4",
+        "name": "Joaquin",
+        "email": "condemor@gmail.com",
+        "password": "12345678",
+      },
+      {
+        "id": "93560F68-F555-4509-B296-6A67687B4355",
+        "name": "Ana",
+        "email": "ana@example.com",
+        "password_hash": "una-clave-segura",
+      }
+    ]
+}

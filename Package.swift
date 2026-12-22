@@ -22,7 +22,8 @@ let package = Package(
         // 🔐 JWT, native implementation for Vapor
         .package(url: "https://github.com/vapor/jwt.git", from: "5.0.0"),
         // 📊 REDIS for realtime database
-        .package(url: "https://github.com/vapor/redis.git", from: "4.0.0")
+        .package(url: "https://github.com/vapor/redis.git", from: "4.0.0"),
+        .package(url: "https://github.com/vapor/fluent-sqlite-driver.git", from: "4.9.0")
     ],
     targets: [
         .executableTarget(name: "MeepleMeetAPI", dependencies: [
@@ -38,8 +39,9 @@ let package = Package(
             name: "MeepleMeetAPITests",
             dependencies: [
                 .target(name: "MeepleMeetAPI"),
-                .product(name: "MeepleMeetAPI", package: "vapor"),
-                .product(name: "FluentPostgresDriver", package: "fluent-postgres-driver")
+                .product(name: "VaporTesting", package: "vapor"),
+                .product(name: "Fluent", package: "fluent"),
+                .product(name: "FluentSQLiteDriver", package: "fluent-sqlite-driver")
             ],
             swiftSettings: swiftSettings
         )
